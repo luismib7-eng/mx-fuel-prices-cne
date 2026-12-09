@@ -118,3 +118,17 @@ curl -X POST "https://api.apify.com/v2/acts/<your-username>~mx-fuel-prices-cne/r
 **Is this personal data?** No. The feeds are public CNE open data about permitted fuel retail stations. Some permits are held by individuals; their name appears exactly as CNE publishes it.
 
 **Keywords**: Mexico gas prices, precios gasolina México, CNE, CRE, gasolina Magna, Premium, diésel, gasolineras cerca de mí, Guadalajara, Zapopan, Monterrey, CDMX, fuel price API, MCP tool.
+---
+
+## More Mexico Public Data Actors (MCP-Ready)
+
+All Actors in this suite run on lightweight HTTP (no browser overhead), return flat JSON with ISO 8601 timestamps (`UTC-6`), and support Pay-Per-Event pricing with `Limited permissions` for AI agents via `https://mcp.apify.com`.
+
+| Actor | Official Source | Best For | Pricing (Free Tier) |
+| :--- | :--- | :--- | :--- |
+| **[Mexico SAT 69-B EFOS Blacklist Checker](https://apify.com/mibaowlaw/mx-sat-69b-checker)** | SAT (Art. 69-B CFF) | RFC compliance, KYC, supplier due diligence | `$5.00 / 1,000` checks |
+| **[Mexico DOF Intelligence Scraper](https://apify.com/mibaowlaw/mx-dof-intelligence-scraper)** | Diario Oficial de la Federación | Daily regulatory monitoring & clean Markdown for RAG | `$10.00 / 1,000` documents |
+| **[Mexico Gas Prices API (CNE)](https://apify.com/mibaowlaw/mx-fuel-prices-cne)** | CNE (ex-CRE) Open Data | Real-time Magna, Premium & Diesel prices by GPS radius or state | `$2.00 / 1,000` stations |
+| **[Mexico Government Tenders API (ComprasMX)](https://apify.com/mibaowlaw/mx-comprasmx-tenders-scraper)** | ComprasMX Open Data | Federal *licitaciones públicas*, CUCoP codes & deadlines | `$15.00 / 1,000` tenders |
+| **[Mexico Trademark Search API (IMPI)](https://apify.com/mibaowlaw/mx-impi-trademark-monitor)** | IMPI Marcanet 2.0 | Brand clearance, Nice class lookup & expiration tracking | `$20.00 / 1,000` records |
+| **[Mexico B2B Leads API (INEGI DENUE)](https://apify.com/mibaowlaw/mx-inegi-denue-prospector)** | INEGI DENUE (5M+ businesses) | B2B prospecting by SCIAN activity, state or GPS radius | `$3.00 / 1,000` leads |
