@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Mexico gas station prices",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Gas stations with prices (dataset items)",
+            "description": "Flat JSON items, one per Mexico gas station (CNE permit) with regular, premium and diesel prices in MXN.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "title": "Mexico CNE fuel prices input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "latitude": {
+            "title": "Latitude (WGS84)",
+            "type": "number",
+            "description": "Latitude of the search center in decimal degrees, e.g. 20.7214 for Zapopan, Jalisco, Mexico. Use together with longitude and radiusKm to get gas stations nearby; distance_km is computed with the Haversine formula.",
+            "editor": "number",
+            "minimum": -90,
+            "maximum": 90
+        },
+        "longitude": {
+            "title": "Longitude (WGS84)",
+            "type": "number",
+            "description": "Longitude of the search center in decimal degrees (negative in Mexico), e.g. -103.3918 for Zapopan / Guadalajara. Required if latitude is set.",
+            "editor": "number",
+            "minimum": -180,
+            "maximum": 180
+        },
+        "radiusKm": {
+            "title": "Search radius (km)",
+            "type": "number",
+            "description": "Maximum great-circle distance in kilometers from latitude/longitude. Only used when coordinates are given.",
+            "editor": "number",
+            "default": 5,
+            "minimum": 0.1,
+            "maximum": 500
+        },
+        "state": {
+            "title": "Mexican state (entidad federativa)",
+            "type": "string",
+            "description": "Optional state filter: name ('Jalisco', 'Nuevo León', 'CDMX', 'Estado de México'), INEGI code ('14') or ISO 3166-2 code ('JAL'). The CNE XML has no state field, so the state is derived from each station's coordinates against INEGI state outlines. Takes precedence over postalCode.",
+            "editor": "textfield"
+        },
+        "postalCode": {
+            "title": "Postal code (código postal, state-level)",
+            "type": "string",
+            "description": "Optional 5-digit Mexican código postal (SEPOMEX), e.g. '45116'. The CNE XML has no postal codes, so this resolves to the STATE of the postal code (first two digits) and filters by that state. For neighborhood-level results use latitude/longitude + radiusKm.",
+            "editor": "textfield"
+        },
+        "fuelType": {
+            "title": "Fuel type",
+            "type": "string",
+            "description": "Return only stations selling this fuel and sort by its price: 'regular' (Magna, <92 octane), 'premium' (>=91/92 octane), 'diesel'. 'all' returns every priced station and sorts by regular price (falling back to premium, then diesel).",
+            "editor": "select",
+            "enum": ["all", "regular", "premium", "diesel"],
+            "enumTitles": ["All fuels", "Regular (Magna)", "Premium", "Diesel"],
+            "default": "all"
+        },
+        "sortBy": {
+            "title": "Sort by",
+            "type": "string",
+            "description": "'price_asc' = cheapest first (for the selected fuelType); 'distance_asc' = nearest first (needs latitude/longitude, otherwise falls back to price).",
+            "editor": "select",
+            "enum": ["price_asc", "distance_asc"],
+            "enumTitles": ["Cheapest first", "Nearest first"],
+            "default": "price_asc"
+        },
+        "maxResults": {
+            "title": "Max stations",
+            "type": "integer",
+            "description": "Maximum number of gas stations returned. Each returned station is one billable 'station-price' event.",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 20000
+        },
+        "forceRefresh": {
+            "title": "Force refresh (bypass 6 h cache)",
+            "type": "boolean",
+            "description": "Ignore the 6-hour Key-Value Store cache (mx-cne-fuel-cache) and download the CNE places/prices XML again. CNE publishes once a day at 18:00 (UTC-6), so this is rarely needed.",
+            "default": false
+        }
+    },
+    "required": []
+}

@@ -1,1 +1,16 @@
-
+{
+    "actorSpecification": 1,
+    "name": "mx-fuel-prices-cne",
+    "title": "Mexico Gas Prices API - CNE Gasolina & Diésel by Station (MCP)",
+    "description": "Current gasoline (regular/Magna, premium) and diesel prices for every gas station in Mexico from the official CNE (ex-CRE) open data XML. Search by coordinates + radius (Haversine), state or postal code, sort by price or distance. Flat JSON for AI agents. Pay per station.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

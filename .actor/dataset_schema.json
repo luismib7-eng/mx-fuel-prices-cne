@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "place_id": {"type": "string", "description": "CNE place_id of the gas station (estación de servicio)"},
+            "cre_permit": {"type": ["string", "null"], "description": "CRE/CNE retail permit number, e.g. PL/1725/EXP/ES/2015"},
+            "station_name": {"type": "string", "description": "Permit holder name (razón social) as published by CNE"},
+            "brand": {"type": ["string", "null"], "description": "Retail brand only when evident from the permit holder name (CNE does not publish brands)"},
+            "latitude": {"type": ["number", "null"]},
+            "longitude": {"type": ["number", "null"]},
+            "distance_km": {"type": ["number", "null"], "description": "Haversine distance from the input coordinates, km"},
+            "price_regular": {"type": ["number", "null"], "description": "Gasolina regular (Magna), MXN per liter"},
+            "price_premium": {"type": ["number", "null"], "description": "Gasolina premium, MXN per liter"},
+            "price_diesel": {"type": ["number", "null"], "description": "Diésel, MXN per liter"},
+            "currency": {"type": "string", "enum": ["MXN"]},
+            "updated_at": {"type": "string", "description": "ISO 8601, UTC-6: CNE publication the prices belong to"},
+            "source_url": {"type": "string"}
+        },
+        "required": ["place_id", "station_name", "currency", "updated_at", "source_url"]
+    },
+    "views": {
+        "overview": {
+            "title": "Gas stations and prices",
+            "transformation": {
+                "fields": ["place_id", "cre_permit", "station_name", "brand", "distance_km", "price_regular", "price_premium", "price_diesel", "currency", "latitude", "longitude", "updated_at", "source_url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "place_id": {"label": "Place ID", "format": "text"},
+                    "cre_permit": {"label": "Permit", "format": "text"},
+                    "station_name": {"label": "Station", "format": "text"},
+                    "brand": {"label": "Brand", "format": "text"},
+                    "distance_km": {"label": "Distance (km)", "format": "number"},
+                    "price_regular": {"label": "Regular", "format": "number"},
+                    "price_premium": {"label": "Premium", "format": "number"},
+                    "price_diesel": {"label": "Diesel", "format": "number"},
+                    "currency": {"label": "Currency", "format": "text"},
+                    "latitude": {"label": "Lat", "format": "number"},
+                    "longitude": {"label": "Lon", "format": "number"},
+                    "updated_at": {"label": "Updated", "format": "text"},
+                    "source_url": {"label": "Source", "format": "link"}
+                }
+            }
+        }
+    }
+}
