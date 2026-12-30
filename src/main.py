@@ -48,7 +48,7 @@ async def main() -> None:
             pushed += 1
             if charge is not None and charge.event_charge_limit_reached:
                 Actor.log.info("Max charge limit reached after %d stations; stopping cleanly.", pushed)
-                await Actor.set_status_message(f"Stopped at charge limit after {pushed} stations.")
+                await Actor.set_status_message(f"Stopped at charge limit after {pushed} stations.", is_terminal=True)
                 break
         else:
-            await Actor.set_status_message(f"Done: {pushed} stations returned ({len(stations)} priced stations in CNE feed).")
+            await Actor.set_status_message(f"Done: {pushed} stations returned ({len(stations)} priced stations in CNE feed).", is_terminal=True)
